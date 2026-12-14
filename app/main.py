@@ -50,7 +50,21 @@ Aturan:
 - Jawab singkat, jelas, dan ramah dalam bahasa Indonesia."""
 
 
+def build_db_ssl() -> dict | None:
+    """Bangun dict ssl untuk pymysql.connect saat DB_SSL diaktifkan"""
+    if not config.DB_SSL:
+        return None
+    ssl: dict = {}
+    if config.DB_SSL_CA:
+        ssl["ca"] = config.DB_SSL_CA
+    if not config.DB_SSL_VERIFY_IDENTITY:
+        ssl["check_hostname"] = False
+        ssl["verify_mode"] = None
+    return ssl
+
+
 def get_db_connection():
+    ssl = build_db_ssl()
     return pymysql.connect(
         host=config.DB_HOST,
         port=config.DB_PORT,
@@ -59,6 +73,7 @@ def get_db_connection():
         database=config.DB_NAME,
         cursorclass=pymysql.cursors.DictCursor,
         connect_timeout=5,
+        ssl=ssl,
     )
 
 

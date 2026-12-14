@@ -20,6 +20,9 @@ DB_PORT: int = int(os.getenv("DB_PORT", "3306"))
 DB_USER: str = os.getenv("DB_USER", "root")
 DB_PASSWORD: str = os.getenv("DB_PASSWORD", "")
 DB_NAME: str = os.getenv("DB_NAME", "pawlet_db")
+DB_SSL: bool = os.getenv("DB_SSL", "false").lower() in ("1", "true", "yes", "on")
+DB_SSL_CA: str | None = os.getenv("DB_SSL_CA", None)
+DB_SSL_VERIFY_IDENTITY: bool = os.getenv("DB_SSL_VERIFY_IDENTITY", "true").lower() in ("1", "true", "yes", "on")
 
 # Artefak ML (.joblib) — tersimpan mandiri di dalam repo ai-service/ml/models/
 MODELS_DIR: Path = Path(os.getenv("ML_MODELS_DIR", str(AI_SERVICE_ROOT / "ml" / "models")))
